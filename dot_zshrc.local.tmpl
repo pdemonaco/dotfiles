@@ -103,6 +103,13 @@ then
     export PATH="${PATH}:${CLAUDE_SCRIPTS}"
 fi
 
+# Beancount / Flava venv
+BEANCOUNT_VENV="${HOME}/venvs/bean/bin"
+if [ -d "${BEANCOUNT_VENV}" ]
+then
+    export PATH="${PATH}:${BEANCOUNT_VENV}"
+fi
+
 export CLAUDE_CODE_DISABLE_MOUSE=1
 
 # go bin
