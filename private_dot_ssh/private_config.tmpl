@@ -3,14 +3,20 @@ Host *.cent.com *.arden *.ardencompanies.com *.bf0 *.demona.co 172.24.132.? 10.0
     HostkeyAlgorithms +ssh-rsa
     PubkeyAcceptedKeyTypes +ssh-rsa
     Ciphers +3des-cbc
+{{- if (eq .chezmoi.hostname "theseus") }}
 
 Host vt-*.demona.co
     User root
     IdentityFile ~/.ssh/bfm-5998.id_rsa
     IdentitiesOnly yes
+{{- end }}
 
 Host *.demona.co
     User phil
+
+Host haos1.demona.co
+    PubkeyAuthentication no
+{{- if (eq .chezmoi.hostname "BFM-5998") }}
 
 Host d0-shyp????-vio?.???.arden
     User padmin
@@ -25,9 +31,6 @@ Host *.arden
 
 Host *.ardencompanies.com *.bf0 *.nix *.sap *.qa *.dev *.cent.com !??-?????-????-???.cent.com !??-?????-mdf-???.cent.com
     User pdemonaco
-
-Host haos1.demona.co
-    PubkeyAuthentication no
 
 Host mft.central.com
     HostkeyAlgorithms +ssh-rsa
@@ -52,3 +55,4 @@ Host cgpsqa2.central.com
     User snapqa2
     IdentityFile ~/.ssh/snapqa2_rsa-4096
     IdentitiesOnly yes
+{{- end }}
