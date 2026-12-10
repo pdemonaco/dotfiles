@@ -1,0 +1,4 @@
+#!/bin/sh
+# Open a new window in the running Alacritty daemon (started from ~/.xinitrc).
+# Falls back to a standalone Alacritty process if no daemon is running.
+alacritty msg create-window "$@" 2>/dev/null || exec alacritty "$@"

@@ -10,6 +10,12 @@ dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESK
 # shellcheck disable=SC2046
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"    # adjust to whichever agent you chose
 
+# i3-sensible-terminal uses $TERMINAL first; open windows in the shared Alacritty daemon
+export TERMINAL="$HOME/.local/bin/alacritty-window"
+
+# started after the exports above so shells in its windows inherit them
+alacritty --daemon &
+
 systemctl --user start i3-session.target
 i3
 systemctl --user stop i3-session.target
