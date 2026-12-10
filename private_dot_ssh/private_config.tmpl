@@ -18,6 +18,9 @@ Host haos1.demona.co
     PubkeyAuthentication no
 {{- if (eq .chezmoi.hostname "BFM-5998") }}
 
+Host *.cent.com
+    IdentityFile ~/.ssh/id_rs
+
 Host d0-shyp????-vio?.???.arden
     User padmin
 
