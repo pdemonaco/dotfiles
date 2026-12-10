@@ -1,7 +1,8 @@
 {{- if ne .chezmoi.os "windows" -}}
-# Alacritty's terminfo only reaches hosts managed by chezmoi (dot_terminfo).
-# Everywhere else, fall back to xterm-256color. Add managed hosts here.
-Match host "*,!ecp-a-app00,!ecp-a-app00.*" exec "test $TERM = alacritty"
+# Remote hosts need alacritty's terminfo system-wide (not just ~/.terminfo,
+# which root can't see after sudo -i). Fall back to xterm-256color except on
+# hosts known to have it.
+Match host "*,!*.demona.co" exec "test $TERM = alacritty"
     SetEnv TERM=xterm-256color
 
 {{ end -}}
