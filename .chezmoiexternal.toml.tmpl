@@ -1,0 +1,6 @@
+{{- if ne .chezmoi.os "windows" }}
+[".vim/bundle/Vundle.vim"]
+    type = "git-repo"
+    url = "https://github.com/VundleVim/Vundle.vim.git"
+    refreshPeriod = "168h"
+{{- end }}

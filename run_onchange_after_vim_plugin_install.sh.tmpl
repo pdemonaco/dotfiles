@@ -1,0 +1,8 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+# Install Vundle plugins whenever the vimrc changes.
+# vimrc hash: {{ include "dot_vimrc.tmpl" | sha256sum }}
+command -v vim >/dev/null 2>&1 || exit 0
+[ -d "$HOME/.vim/bundle/Vundle.vim" ] || exit 0
+vim -E -s -u "$HOME/.vimrc" +PluginInstall +qall </dev/null || true
+{{- end }}
