@@ -13,6 +13,9 @@ export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"    # adjust to whichever agent y
 # i3-sensible-terminal uses $TERMINAL first; open windows in the shared Alacritty daemon
 export TERMINAL="$HOME/.local/bin/alacritty-window"
 
+# uncomment to stop Alacritty scaling fonts by monitor DPI (match urxvt)
+#export WINIT_X11_SCALE_FACTOR=1
+
 # started after the exports above so shells in its windows inherit them
 alacritty --daemon &
 
