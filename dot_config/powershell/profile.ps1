@@ -13,9 +13,10 @@ foreach ( $solarized_file in $solarized_files ) {
 $bin_path="${home}\bin"
 $pdk_path="C:\Program Files\Puppet Labs\DevelopmentKit\bin"
 $android_platform_path = "${HOME}\AppData\Local\Android\Sdk\platform-tools"
+$local_bin = "${HOME}\.local\bin"
 
 # Add any missing paths from our existing path value
-$new_paths = $bin_path, $pdk_path, $android_platform_path
+$new_paths = $bin_path, $pdk_path, $android_platform_path, $local_bin
 foreach ( $new_path in $new_paths ) {
     $current_path = [Environment]::GetEnvironmentVariable("Path",
         [EnvironmentVariableTarget]::User)
