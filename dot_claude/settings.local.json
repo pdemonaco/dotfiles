@@ -1,10 +1,12 @@
-"hooks": {
-  "PreToolUse": [
-    {
-      "matcher": "Bash",
-      "hooks": [
-        { "command": "bash .claude/scripts/validate-bash.sh" }
-      ]
-    }
-  ]
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "bash \"$HOME/.claude/scripts/validate-bash.sh\"" }
+        ]
+      }
+    ]
+  }
 }
