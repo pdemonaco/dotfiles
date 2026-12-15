@@ -104,7 +104,7 @@ then
 fi
 
 # Beancount / Flava venv
-BEANCOUNT_VENV="${HOME}/venvs/bean/bin"
+export BEANCOUNT_VENV="${HOME}/venvs/bean/bin"
 if [ -d "${BEANCOUNT_VENV}" ]
 then
     export PATH="${PATH}:${BEANCOUNT_VENV}"

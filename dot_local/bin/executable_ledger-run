@@ -1,0 +1,19 @@
+#!/bin/sh
+# ledger-run: run a command or ledger repo script inside the beancount venv
+#   ledger-run legacy-receipts/legacy_receipts.py match …
+#   ledger-run bean-check main.beancount
+# SCRIPT is a path, a path relative to the ledger clone ($LEDGER), or a
+# command in the venv. BEANCOUNT_VENV is the venv's bin directory
+# (~/.zshrc.local); it must be exported.
+: "${BEANCOUNT_VENV:?not set or not exported; see ~/.zshrc.local}"
+[ -d "$BEANCOUNT_VENV" ] || { echo "${0##*/}: $BEANCOUNT_VENV: no such directory" >&2; exit 1; }
+ledger=${LEDGER:-/media/veracrypt1/ledger}
+[ $# -ge 1 ] || { echo "usage: ${0##*/} SCRIPT [ARGS...]" >&2; exit 2; }
+cmd=$1; shift
+case $cmd in */*) [ -e "$cmd" ] || cmd=$ledger/$cmd ;; esac
+export VIRTUAL_ENV="${BEANCOUNT_VENV%/bin}" PATH="$BEANCOUNT_VENV:$PATH"
+# .py files always go to the venv's python: on the vault every file looks executable.
+case $cmd in
+  *.py) exec python "$cmd" "$@" ;;
+esac
+exec "$cmd" "$@"
