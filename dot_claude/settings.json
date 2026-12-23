@@ -15,5 +15,20 @@
       "effortLevel": "medium"
     }
   },
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)",
+      "Bash(eyaml *)",
+      "Bash(*/eyaml *)",
+      "Bash(bundle exec eyaml *)",
+      "Bash(sudo eyaml *)",
+      "PowerShell(eyaml *)",
+      "Read(~/repo/pdemon/sysconfig/r10k/**)",
+      "Read(~/repo/CentralGP/puppet-r10k-secrets/**)",
+      "Read(~/repo/arden/r10k/**)"
+    ]
+  }
 }
