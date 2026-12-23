@@ -59,3 +59,7 @@ Documents/PowerShell/
 AppData
 .vim/undo/.keep
 {{- end }}
+{{- if not (has (lower .chezmoi.hostname) (list "theseus" "bfm-5998" "bfm-8997")) }}
+.claude
+.claude/**
+{{- end }}
