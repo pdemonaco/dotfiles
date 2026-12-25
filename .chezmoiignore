@@ -63,3 +63,6 @@ AppData
 .claude
 .claude/**
 {{- end }}
+{{- if not (and (eq .chezmoi.os "linux") (has (lower .chezmoi.hostname) (list "theseus" "bfm-5998"))) }}
+.local/share/applications/nnn-alacritty.desktop
+{{- end }}
